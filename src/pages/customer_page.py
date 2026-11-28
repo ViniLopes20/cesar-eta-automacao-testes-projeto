@@ -1,6 +1,4 @@
 import time
-
-from selenium.webdriver.support import expected_conditions as EC
 from src.interface import by_css, by_id, by_xpath, click, select_option, type_text, verify_text
 from selenium.common.exceptions import StaleElementReferenceException
 from src.interface.actions_interface import wait_for
