@@ -1,6 +1,6 @@
 import pytest
 
-from pages import customer_page, home_page, manager_page
+from src.pages import customer_page, home_page, manager_page
 from src.core.driver_factory import create_driver
 
 
