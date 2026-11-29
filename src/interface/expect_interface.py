@@ -1,3 +1,5 @@
+import re
+
 from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -56,4 +58,21 @@ def verify_count(driver, locator, expected):
 def verify_texts(driver, locator, expected_list):
     assert wait_until(driver, lambda d: get_texts(d, locator) == expected_list), (
         f"Textos esperados {expected_list}, mas estão {get_texts(driver, locator)}"
+    )
+
+
+def get_value_if_present(driver, locator):
+    elementos = find_all(driver, locator)
+    return elementos[0].get_attribute("value") if elementos else None
+
+
+def verify_value(driver, locator, expected):
+    assert wait_until(driver, lambda d: get_value_if_present(d, locator) == expected), (
+        f"Valor esperado '{expected}', mas está '{get_value_if_present(driver, locator)}'"
+    )
+
+
+def verify_matches(actual, pattern):
+    assert re.fullmatch(pattern, actual), (
+        f"Texto '{actual}' não corresponde ao padrão '{pattern}'"
     )
