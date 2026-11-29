@@ -85,11 +85,6 @@ def verify_amount_empty(driver):
 
     assert driver.find_element(*AMOUNT_INPUT).get_attribute("value") == ""
 
-def deposit(driver, amount):
-    click(driver, DEPOSIT_TAB)
-    type_text(driver, AMOUNT_INPUT, amount)
-    click(driver, DEPOSIT_SUBMIT_BUTTON)
-
 WITHDRAW_SUBMIT_BUTTON = by_css("button[type='submit']")
 
 def withdraw(driver, amount):

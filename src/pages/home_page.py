@@ -16,6 +16,10 @@ def login_as_customer(driver, name):
     click(driver, SUBMIT_LOGIN_BUTTON)
 
 
+def login_as_manager(driver):
+    click(driver, MANAGER_LOGIN_BUTTON)
+
+
 def verify_login_options(driver):
     verify_visible(driver, CUSTOMER_LOGIN_BUTTON)
     verify_visible(driver, MANAGER_LOGIN_BUTTON)
