@@ -116,11 +116,7 @@ def verify_first_names(driver, expected_names):
 
 def verify_post_codes(driver, expected_post_codes):
     verify_texts(driver, POST_CODE_CELLS, expected_post_codes)
-    click,
-    select_option,
-    type_text,
-    get_alert_text_and_accept
-)
+
 
 manager_login = by_css("button[ng-click='manager()']")
 manager_name = by_id("userSelect")
